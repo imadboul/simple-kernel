@@ -4,20 +4,15 @@
 #include "timer.h"
 #include "keybord.h"
 #include "io.h"
-#include "keybord.h"
+#include "kernel.h"
+
 
 struct idt_ptr{
     unsigned short limit;
     unsigned int base;
 }__attribute__((packed));
 
-void panic(const char *msg) {
-    clear_screen();
-    print("PANIC: ");
-    print(msg);
-    print("\nSystem halted.");
-    while (1) { asm volatile ("cli; hlt"); }
-}
+
 
 
 
@@ -151,9 +146,8 @@ if (int_no >= 32 && int_no <= 47) {
         unsigned char irq = int_no - 32;
 
         switch (irq) {
-        case 0:   // timer
+        case 0:   
            timer_tick();
-           int x = get_ticks();
           
             break;
         case 1:{
@@ -166,6 +160,7 @@ if (int_no >= 32 && int_no <= 47) {
             break;
         default:
             print("Unknown interrupt\n");
+    break;
         }
 
         
@@ -178,110 +173,139 @@ switch (int_no)
 {
 case 0:
         {
-            print("dException 0: divide by 0\n");
-            while(1){
-
-            }
+            panic("Exception 0: divide by 0\n");
+            break;
         }
    
   
 case 1:
     panic("Exception 1: Debug\n");
+    break;
 
 case 2:
     panic("Exception 2: Non-Maskable Interrupt\n");
+    break;
 
 case 3:
     panic("Exception 3: Breakpoint\n");
+    break;
 
 case 4:
     panic("Exception 4: Overflow\n");
+    break;
 
 case 5:
     panic("Exception 5: BOUND Range Exceeded\n");
+    break;
 
 case 6:
     panic("Exception 6: Invalid Opcode\n");
+    break;
 
 case 7:
     panic("Exception 7: Device Not Available\n");
+    break;
 
 case 8:
     while (1) {}
 
 case 9:
     panic("Exception 9: Coprocessor Segment Overrun\n");
+    break;
 
 case 10:
     panic("Exception 10: Invalid TSS\n");
+    break;
 
 case 11:
     panic("Exception 11: Segment Not Present\n");
+    break;
 
 case 12:
     panic("Exception 12: Stack-Segment Fault\n");
+    break;
 
 case 13:
     panic("Exception 13: General Protection Fault\n");
+    break;
 
 case 14:
     panic("Exception 14: Page Fault\n");
+    break;
     
     while (1) {}
 
 case 15:
     panic("Exception 15: Reserved\n");
+    break;
 
 case 16:
     panic("Exception 16: x87 Floating-Point Exception\n");
+    break;
 
 case 17:
     panic("Exception 17: Alignment Check\n");
+    break;
 
 case 18:
     panic("Exception 18: Machine Check\n");
+    break;
 
 case 19:
     panic("Exception 19: SIMD Floating-Point Exception\n");
+    break;
 
 case 20:
     panic("Exception 20: Virtualization Exception\n");
+    break;
 
 case 21:
     panic("Exception 21: Control Protection Exception\n");
+    break;
 
 case 22:
     panic("Exception 22: Reserved\n");
+    break;
 
 case 23:
     panic("Exception 23: Reserved\n");
+    break;
 
 case 24:
     panic("Exception 24: Reserved\n");
+    break;
 
 case 25:
     panic("Exception 25: Reserved\n");
+    break;
 
 case 26:
     panic("Exception 26: Reserved\n");
+    break;
 
 case 27:
     panic("Exception 27: Reserved\n");
+    break;
 
 case 28:
     panic("Exception 28: Hypervisor Injection Exception\n");
+    break;
 
 case 29:
     panic("Exception 29: VMM Communication Exception\n");
+    break;
 
 case 30:
     panic("Exception 30: Security Exception\n");
+    break;
 
 case 31:
     panic("Exception 31: Reserved\n");
+    break;
 
 default:
     print("Unknown interrupt\n");
+    break;
 }  
 
 

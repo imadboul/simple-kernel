@@ -25,12 +25,6 @@ main:
     JMP 0x8000
 
 
-    
-    MOV si, ok_msg        ; ← add
-    CALL print            ; ← add
-    JMP 0x8000
-
-; ...
 ok_msg: DB "read ok", 13, 10, 0
 
 

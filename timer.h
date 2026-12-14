@@ -1,4 +1,4 @@
-#ifndef TIMER_h
+#ifndef TIMER_H
 #define TIMER_H
 
 unsigned int get_ticks(void);
